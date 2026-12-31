@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Bataille navale</title>
+  <meta name="description" content="Bataille navale à deux, chacun dans son navigateur.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bataille navale</h1>
+  </header>
+
+  <noscript><p>Ce jeu a besoin de JavaScript.</p></noscript>
+
+  <main id="accueil" hidden>
+    <p>Un jeu à deux, chacun sur son appareil. Créez une partie et envoyez le lien à votre adversaire.</p>
+    <button type="button" id="creer" class="principal">Créer une partie</button>
+    <form id="rejoindre">
+      <label for="saisie">Ou rejoignez avec un code</label>
+      <div class="rangee">
+        <input id="saisie" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
+        <button type="submit">Rejoindre</button>
+      </div>
+      <p id="erreur-code" role="alert"></p>
+    </form>
+    <p class="note">La liaison entre les deux joueurs est directe (WebRTC) : chacun peut donc connaître l'adresse IP de l'autre. Jouez avec des personnes de confiance.</p>
+  </main>
+
+  <main id="partie" hidden>
+    <p id="liaison"></p>
+    <p id="message" role="status"></p>
+    <p id="avis" role="status"></p>
+
+    <section id="invitation" hidden>
+      <label for="lien">Lien d'invitation (code <strong id="code"></strong>)</label>
+      <div class="rangee">
+        <input id="lien" readonly>
+        <button type="button" id="copier">Copier</button>
+        <button type="button" id="partager" hidden>Partager</button>
+      </div>
+    </section>
+
+    <section id="placement" hidden>
+      <div id="navires" class="rangee"></div>
+      <div class="rangee">
+        <button type="button" id="tourner">Sens</button>
+        <button type="button" id="aleatoire">Placement au hasard</button>
+        <button type="button" id="effacer">Tout enlever</button>
+        <button type="button" id="pret" class="principal">Je suis prêt</button>
+      </div>
+      <p class="note">Choisissez un navire puis une case. Touchez un navire posé pour le reprendre. Touche R pour tourner.</p>
+    </section>
+
+    <div class="mers">
+      <section id="zone-adverse" hidden>
+        <h2>Mer adverse</h2>
+        <div id="grille-adverse" class="grille"></div>
+        <ul id="navires-adverses" class="flotte"></ul>
+      </section>
+      <section>
+        <h2>Ma flotte</h2>
+        <div id="ma-grille" class="grille mienne"></div>
+        <ul id="mes-navires" class="flotte"></ul>
+      </section>
+    </div>
+
+    <div class="rangee">
+      <button type="button" id="revanche" class="principal" hidden>Revanche</button>
+      <button type="button" id="quitter">Quitter la partie</button>
+    </div>
+  </main>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="js/page.js"></script>
+</body>
+</html>

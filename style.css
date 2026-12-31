@@ -1,0 +1,134 @@
+:root {
+  --fond: #0b1e2d;
+  --panneau: #12304a;
+  --mer: #1b4a6b;
+  --mer-vive: #2a6a94;
+  --texte: #eaf4fb;
+  --doux: #9fbcd0;
+  --accent: #ffcf5c;
+  --coque: #9aa8b4;
+  --feu: #f0643c;
+  --coule: #8d2a1c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 0 12px 32px;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+header, main { max-width: 900px; margin: 0 auto; }
+
+h1 { text-align: center; letter-spacing: 0.04em; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+
+#accueil { max-width: 420px; text-align: center; }
+#accueil form { margin-top: 32px; }
+#accueil .rangee { margin-top: 8px; }
+
+button, input {
+  font: inherit;
+  color: inherit;
+  background: var(--panneau);
+  border: 1px solid var(--mer-vive);
+  border-radius: 6px;
+  padding: 8px 14px;
+}
+
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.55; }
+button.principal { background: var(--accent); border-color: var(--accent); color: #23190a; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+input { min-width: 0; flex: 1; }
+#saisie { text-transform: uppercase; letter-spacing: 0.2em; text-align: center; }
+
+.rangee { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+
+.note { color: var(--doux); font-size: 0.85rem; text-align: center; }
+
+#liaison { text-align: center; margin: 0; font-size: 0.85rem; }
+#liaison::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; border-radius: 50%; }
+#liaison.ok::before { background: #5fd38a; }
+#liaison.ko::before { background: var(--feu); }
+
+#message { text-align: center; font-size: 1.2rem; font-weight: 600; margin: 10px 0 4px; }
+#message.a-moi { color: var(--accent); }
+#message.alerte { color: #ffb29c; }
+#avis { text-align: center; color: var(--doux); min-height: 1.4em; margin: 0 0 8px; }
+
+#invitation, #placement { background: var(--panneau); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; text-align: center; }
+
+#navires button.choisi { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+#navires button.pose { opacity: 0.5; }
+
+.mers { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.mers section { width: min(100%, 420px); }
+.mers h2 { text-align: center; }
+
+.grille {
+  display: grid;
+  grid-template-columns: 1.6em repeat(10, 1fr);
+  gap: 2px;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.grille span { display: grid; place-items: center; font-size: 0.75rem; color: var(--doux); min-height: 1.6em; }
+
+.grille button {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--mer);
+  opacity: 1;
+}
+
+.grille button:not(:disabled):hover { background-color: var(--mer-vive); }
+.grille button.navire, .grille button.navire:hover { background: var(--coque); }
+.grille button.apercu { background: #6fb98a; }
+.grille button.impossible { background: var(--feu); }
+.grille button.revele { background: repeating-linear-gradient(45deg, var(--coque) 0 4px, var(--mer) 4px 8px); }
+.grille button.touche { background: var(--feu); }
+.grille button.coule { background: var(--coule); }
+.grille button.attente { background: var(--accent); }
+
+/* A l'eau : un point. Touche ou coule : une croix. */
+.grille button.eau::after {
+  content: '';
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: var(--texte);
+}
+
+.grille button.touche::after, .grille button.coule::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  background:
+    linear-gradient(45deg, transparent 43%, #fff 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, #fff 43% 57%, transparent 57%);
+}
+
+.flotte { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 0.85rem; color: var(--doux); }
+.flotte .perdu { text-decoration: line-through; color: var(--feu); }
+
+/* Telephone : la grille passe avant les boutons de placement, pour rester a l'ecran. */
+@media (max-width: 600px) {
+  h1 { font-size: 1.4rem; margin: 10px 0; }
+  #partie { display: flex; flex-direction: column; }
+  #placement { order: 1; margin-top: 8px; }
+  #partie > .rangee:last-child { order: 2; }
+  #placement button { padding: 7px 10px; font-size: 0.9rem; }
+}
